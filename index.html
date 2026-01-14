@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #00d2ff;
+            --secondary-blue: #3a7bd5;
+            --accent-yellow: #fff176;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Lexend', sans-serif;
+            background: transparent; /* Quan trọng để hợp với nền Google Sites */
+            overflow: hidden;
+        }
+
+        /* Container bao ngoài để tránh lỗi hiển thị trong iframe */
+        .scene {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Thẻ Card Chính - Hiệu ứng 3D */
+        .physics-card {
+            position: relative;
+            width: 100%;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 183, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 600px) {
+            .physics-card { flex-direction: column; }
+        }
+
+        /* Phần hình ảnh */
+        .img-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: #e0e0e0;
+            min-height: 350px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Overlay năng lượng khi hover */
+        .energy-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, var(--secondary-blue) 150%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* Phần nội dung */
+        .info-content {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .teacher-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            margin: 0 0 15px 0;
+            position: relative;
+        }
+
+        .teacher-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 60px; height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), transparent);
+            border-radius: 2px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #444;
+            font-style: italic;
+            position: relative;
+        }
+
+        /* Các Icon Vật Lý Bay Lơ Lửng */
+        .physics-icon {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            font-size: 2rem;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* Hiệu ứng hạt Photon khi click */
+        .photon {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="scene">
+    <div class="physics-card" id="mainCard">
+        <div class="physics-icon" style="top: 10%; right: 10%; animation-delay: 0s;">⚛️</div>
+        <div class="physics-icon" style="bottom: 15%; left: 45%; animation-delay: 1s;">💡</div>
+        <div class="physics-icon" style="top: 40%; right: 5%; animation-delay: 2s;">🧲</div>
+        <div class="physics-icon" style="bottom: 10%; right: 15%; animation-delay: 3s;">🚀</div>
+
+        <div class="img-container">
+            <img src="https://scontent.fsgn6-2.fna.fbcdn.net/v/t39.30808-6/596151368_3272694116217673_5408326134826132648_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uJQmdvbFVaMQ7kNvwHaO6hC&_nc_oc=AdkY2WETqjDfaEhGlDj48t6aHmfCkS5kC0mD4UUUmyIYceCy353Xwc9cHkG3QpGahus&_nc_zt=23&_nc_ht=scontent.fsgn6-2.fna&_nc_gid=dKv17wdqMlk2-pY6rJi7Qg&oh=00_AfpxywwL5-lf5OoqJ1fMY7nUf8qa9ZNcVOWQwKLRey8JNw&oe=696D8810" alt="Thầy Trương Hồng Phi" id="teacherImg">
+            <div class="energy-overlay"></div>
+        </div>
+
+        <div class="info-content">
+            <h1 class="teacher-name">Thầy Trương Hồng Phi</h1>
+            <p class="description">
+                "Thầy chính là sợi dây dẫn xuyên suốt, nối liền sự bỡ ngỡ ban đầu với sự trưởng thành sắp đến. 
+                Học với thầy rất thoải mái vì thầy luôn tỏa ra năng lượng vui vẻ, hài hước trong các tiết học. 
+                Sự đồng hành của thầy trong 2 cột mốc đặc biệt là một món quà quý giá với chúng em."
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const card = document.getElementById('mainCard');
+    const img = document.getElementById('teacherImg');
+
+    // 1. Hiệu ứng Nghiêng 3D (Parallax)
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 15;
+        const rotateY = (centerX - x) / 15;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        img.style.transform = `scale(1.1) translateX(${-rotateY}px) translateY(${-rotateX}px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        img.style.transform = `scale(1) translateX(0) translateY(0)`;
+    });
+
+    // 2. Hiệu ứng "Va chạm Photon" khi click vào card
+    card.addEventListener('mousedown', (e) => {
+        for (let i = 0; i < 8; i++) {
+            createPhoton(e.clientX, e.clientY);
+        }
+    });
+
+    function createPhoton(x, y) {
+        const photon = document.createElement('div');
+        photon.className = 'photon';
+        document.body.appendChild(photon);
+
+        const rect = card.getBoundingClientRect();
+        const localX = x - rect.left;
+        const localY = y - rect.top;
+
+        photon.style.left = x + 'px';
+        photon.style.top = y + 'px';
+
+        const destX = (Math.random() - 0.5) * 200;
+        const destY = (Math.random() - 0.5) * 200;
+
+        const anim = photon.animate([
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${destX}px, ${destY}px) scale(0)`, opacity: 0 }
+        ], {
+            duration: 800,
+            easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+        });
+
+        anim.onfinish = () => photon.remove();
+    }
+</script>
+
+</body>
+</html>
